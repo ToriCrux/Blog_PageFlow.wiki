@@ -13,13 +13,11 @@ Here, you'll find everything you need to understand the development of our blog 
 
 We encourage everyone to explore this space. If you have any questions or suggestions, feel free to reach out to the team! 🚀
 
-
-
-
+<br>
+<br>
 ***
-
-
-
+<br>
+<br>
 
 # 🚀 Bem-vindo à Wiki do Projeto *Page Flow*!  
 
