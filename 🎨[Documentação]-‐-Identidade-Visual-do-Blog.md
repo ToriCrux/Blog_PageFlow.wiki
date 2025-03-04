@@ -93,7 +93,8 @@ A combinação dessas cores mantém a identidade visual consistente, moderna e f
 ### **4.1 Logotipo**  
 O logotipo do **Page Flow** é a principal representação visual da marca e deve ser utilizado corretamente.  
 
-> **Logotipo**
+- **Logotipo**
+<br>
 ![image](https://github.com/user-attachments/assets/2064ea01-36b7-4ea6-9f90-42852b975ef0)
 
 ---
@@ -103,24 +104,33 @@ O logotipo do **Page Flow** é a principal representação visual da marca e dev
 Essas foram as telas criadas com toda a identidade visual feita para o Sistema de Blog **Page Flow**.
 
 - **Sing In Page**
+<br>
 ![image](https://github.com/user-attachments/assets/dbc52330-d921-46ae-9b98-dd6516f59e68)
 
 - **Register Page**
+<br>
 ![image](https://github.com/user-attachments/assets/f02269b4-2fc9-4122-93d3-2b4ac88da104)
 
 - **Home Page**
+<br>
 ![image](https://github.com/user-attachments/assets/92c8441d-b366-4365-8a82-be3189d11f48)
+<br>
 ![image](https://github.com/user-attachments/assets/0782aa73-d96b-4079-92a7-f485d954bb82)
 
 - **Search Page**
+<br>
 ![image](https://github.com/user-attachments/assets/31eb9cc8-25ab-489c-8e35-3d61d714d060)
+<br>
 ![image](https://github.com/user-attachments/assets/82e892e5-3410-4d8f-8bd4-f22533369c23)
 
 - **Categories Page**
+<br>
 ![image](https://github.com/user-attachments/assets/1531682b-88bf-43b4-ba28-00aeb1c7c7ba)
+<br>
 ![image](https://github.com/user-attachments/assets/5b118ede-7735-469c-9da4-6ecba75a6250)
 
 - **User Page**
+<br>
 ![image](https://github.com/user-attachments/assets/34a9bb04-11e0-4a1b-9047-eaf814a35f54)
 
 
