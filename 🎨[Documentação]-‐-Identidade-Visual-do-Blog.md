@@ -111,11 +111,15 @@ Essas foram as telas criadas com toda a identidade visual feita para o Sistema d
 
 ![image](https://github.com/user-attachments/assets/dbc52330-d921-46ae-9b98-dd6516f59e68)
 
+<br>
+
 - **Register Page**
 
 <br>
 
 ![image](https://github.com/user-attachments/assets/f02269b4-2fc9-4122-93d3-2b4ac88da104)
+
+<br>
 
 - **Home Page**
 
@@ -127,6 +131,8 @@ Essas foram as telas criadas com toda a identidade visual feita para o Sistema d
 
 ![image](https://github.com/user-attachments/assets/0782aa73-d96b-4079-92a7-f485d954bb82)
 
+<br>
+
 - **Search Page**
 
 <br>
@@ -136,6 +142,8 @@ Essas foram as telas criadas com toda a identidade visual feita para o Sistema d
 <br>
 
 ![image](https://github.com/user-attachments/assets/82e892e5-3410-4d8f-8bd4-f22533369c23)
+
+<br>
 
 - **Categories Page**
 
@@ -147,12 +155,15 @@ Essas foram as telas criadas com toda a identidade visual feita para o Sistema d
 
 ![image](https://github.com/user-attachments/assets/5b118ede-7735-469c-9da4-6ecba75a6250)
 
+<br>
+
 - **User Page**
 
 <br>
 
 ![image](https://github.com/user-attachments/assets/34a9bb04-11e0-4a1b-9047-eaf814a35f54)
 
+<br>
 
 ---
 
