@@ -1,9 +1,14 @@
-# Integrantes e Papéis
+# 🏆 Team Members and Roles  
 
-* Francisco Alvez Camello Neto - Back **(Tester)**
-* João Victor de Souza Oliveira - Front
-* Leandro Melo Braz da Silva - Back **(Analista de Requisitos)**
-* Luis Anselmo Bonarowski Dallagassa - Back **(Analista de Requisitos)**
-* Luiz Carlos de Souza Ardovino Ribeiro - Front 
-* Raphael Van Well - Back **(Arquiteto)**
-* Victoria Cruz da Silva - Front **(Team Leader)**
+## 👨‍💻 Backend  
+- **Francisco Alvez Camello Neto** - Tester  
+- **Leandro Melo Braz da Silva** - Requirements Analyst  
+- **Luis Anselmo Bonarowski Dallagassa** - Requirements Analyst  
+- **Raphael Van Well** - Architect  
+
+## 🎨 Frontend  
+- **João Victor de Souza Oliveira**  
+- **Luiz Carlos de Souza Ardovino Ribeiro**  
+
+## 👥 Leadership  
+- **Victoria Cruz da Silva** - Team Leader (Frontend)  
