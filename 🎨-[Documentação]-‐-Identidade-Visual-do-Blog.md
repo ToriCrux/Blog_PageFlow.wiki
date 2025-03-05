@@ -1,6 +1,7 @@
 # 📖 Documentação da Identidade Visual - **Page Flow**  
 
 Este documento tem como objetivo padronizar e orientar o uso da identidade visual do blog, garantindo coerência e consistência em todas as aplicações.
+
 Acesso para visualizar todos os boards que serão exibidos e explicados abaixo: https://www.figma.com/design/TRHg4fj2MzdFMqhLG14NeN/Page-Flow?node-id=0-1&p=f&t=a7oB8gNy9eiYaNYI-0 
 
 ---
