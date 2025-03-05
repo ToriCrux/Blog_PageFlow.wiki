@@ -14,7 +14,10 @@ A arquitetura do **Page Flow** é dividida em cinco camadas principais:
 4. **Serviços de Terceiros** – Serviços externos utilizados, como cache e autenticação.  
 5. **Dados** – Responsável pelo armazenamento persistente das informações.  
 
-Cada uma dessas camadas tem uma função específica no funcionamento da aplicação.  
+Cada uma dessas camadas tem uma função específica no funcionamento da aplicação.
+
+![image](https://github.com/user-attachments/assets/84229f6f-8d36-40cf-9c13-300f3e3b057d)
+
 
 ---
 
