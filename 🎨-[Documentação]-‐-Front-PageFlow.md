@@ -114,7 +114,7 @@ O frontend foi desenvolvido para refletir fielmente a identidade visual proposta
   - `types.ts` — Tipagem específica (quando aplicável).  
 
 
-![image](https://github.com/user-attachments/assets/4ce7b90b-7636-4245-98ef-4327ba96cd0a)
+![image](https://github.com/user-attachments/assets/f9c28297-9932-4152-9300-ebdb922f58bd)
   <sub>(exemplo visual - Home Page (page.tsx)</sub>
 
 <br>
