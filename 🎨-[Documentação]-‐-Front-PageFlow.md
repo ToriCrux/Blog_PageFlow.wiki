@@ -59,7 +59,8 @@ O frontend segue uma arquitetura modular, organizada para garantir escalabilidad
 O frontend foi desenvolvido para refletir fielmente a identidade visual proposta, garantindo consistência, acessibilidade e modernidade.  
 
 ### 🎯 Aplicação da Paleta de Cores  
-- **Primária:** Claret (`#9C0D38`) — Aplicada em headers, botões principais e destaques.  
+- **Primária** - Claret (`#9C0D38`) — Aplicada em headers, botões principais e destaques.
+ 
 - **Secundárias:**  
   - Alabaster (`#F1F0E9`) — Fundos suaves.  
   - Space Cadet (`#2F2E41`) — Fundos escuros, cards e seções de conteúdo.  
@@ -71,8 +72,8 @@ O frontend foi desenvolvido para refletir fielmente a identidade visual proposta
 <br>
 
 ### 🔡 Tipografia  
-- **Lora:** Títulos, logotipo e headers.  
-- **Poppins:** Textos corridos, descrições e conteúdos.  
+- **Lora** - Títulos, logotipo e headers.  
+- **Poppins** - Textos corridos, descrições e conteúdos.  
 
 <br>
 
@@ -91,31 +92,34 @@ O frontend foi desenvolvido para refletir fielmente a identidade visual proposta
 ### 🏗️ Componentização  
 
 ### 🔥 Boas Práticas Adotadas  
-- **Componentização:** Cada parte da interface é separada em componentes isolados e reaproveitáveis.  
-- **Tipagem Estrita:** Uso de TypeScript em todo o projeto para reduzir erros e melhorar o desenvolvimento colaborativo.  
-- **Estilização Híbrida:** Tailwind para estrutura base e styled-components para componentes com regras visuais específicas.  
-- **Padronização:** Ferramentas como ESLint e Prettier garantem qualidade, organização e consistência do código.  
-- **Responsividade:** Layout mobile-first garantido via Tailwind.  
+- **Componentização** - Cada parte da interface é separada em componentes isolados e reaproveitáveis.  
+- **Tipagem Estrita** - Uso de TypeScript em todo o projeto para reduzir erros e melhorar o desenvolvimento colaborativo.  
+- **Estilização Híbrida** - Tailwind para estrutura base e styled-components para componentes com regras visuais específicas.  
+- **Padronização** - Ferramentas como ESLint e Prettier garantem qualidade, organização e consistência do código.  
+- **Responsividade** - Layout mobile-first garantido via Tailwind.  
 
 ### 📜 Convenções de Código  
 - **Nomenclatura:**  
-  - Componentes: `PascalCase`  
-  - Funções e variáveis: `camelCase`  
+  - Componentes - `PascalCase`  
+  - Funções e variáveis - `camelCase`  
 
 - **Arquivos:**  
   - Componentes com extensão `.tsx`  
   - Estilos globais no diretório `/styles`  
   - Tipos globais em `/types`  
 
-- **Organização:** Cada componente possui sua própria pasta quando necessário, contendo:  
+- **Organização** - Cada componente possui sua própria pasta quando necessário, contendo:  
   - `index.tsx` — Código do componente.  
   - `styles.ts` — Estilização específica.  
   - `types.ts` — Tipagem específica (quando aplicável).  
 
 
 ![image](https://github.com/user-attachments/assets/4ce7b90b-7636-4245-98ef-4327ba96cd0a)
-<sub>(exemplo visual - Home Page (page.tsx)</sub>
+  _<sub>(exemplo visual - Home Page (page.tsx)</sub>
+
+<br>
 ---  
+<br>
 
 ## ✅ Conclusão  
 
