@@ -30,11 +30,11 @@ O frontend segue uma arquitetura modular, organizada para garantir escalabilidad
 | **Fetch API**     | Comunicação com backend via requisições HTTP.                      |  
 
 ### ⭐ Vantagens  
-- **Next.js -->**  SEO amigável, ótimo desempenho, roteamento simplificado e renderização híbrida.  
-- **Tailwind -->**  Agilidade na construção de layouts e responsividade nativa.  
-- **styled-components -->**  Estilo encapsulado, reaproveitamento e facilidade na manutenção.  
-- **TypeScript -->**  Redução de erros e melhoria na qualidade do código.  
-- **Padronização -->**  ESLint + Prettier garantem código consistente e legível.  
+- **Next.js &rarr**  SEO amigável, ótimo desempenho, roteamento simplificado e renderização híbrida.  
+- **Tailwind &rarr**  Agilidade na construção de layouts e responsividade nativa.  
+- **styled-components &rarr**  Estilo encapsulado, reaproveitamento e facilidade na manutenção.  
+- **TypeScript &rarr**  Redução de erros e melhoria na qualidade do código.  
+- **Padronização &rarr**  ESLint + Prettier garantem código consistente e legível.  
 
 ---  
 <br>
