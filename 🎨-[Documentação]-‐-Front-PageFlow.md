@@ -3,6 +3,7 @@
 Este documento descreve a arquitetura, estrutura, funcionamento, padrões e alinhamento visual do frontend do **PageFlow**, desenvolvido em Next.js com TypeScript. A proposta central é permitir que usuários se cadastrem, façam login, acessem a página principal (Home) e possam criar novos posts, comentar nas publicações e acessar seus próprios perfis. Além disso, há uma área dedicada a categorias, permitindo a filtragem dos posts de acordo com temas específicos.
 
 ---  
+<br>
 
 ## 🏗️ 1. Estrutura Geral do Frontend  
 
@@ -13,6 +14,7 @@ O frontend segue uma arquitetura modular, organizada para garantir escalabilidad
 ![image](https://github.com/user-attachments/assets/11f12f7c-570c-4a65-834d-e10254f9425e)
 
 ---  
+<br>
 
 ## 🚀 2. Tecnologias e Bibliotecas Utilizadas  
 
@@ -28,13 +30,14 @@ O frontend segue uma arquitetura modular, organizada para garantir escalabilidad
 | **Fetch API**     | Comunicação com backend via requisições HTTP.                      |  
 
 ### ⭐ Vantagens  
-- **Next.js:** SEO amigável, ótimo desempenho, roteamento simplificado e renderização híbrida.  
-- **Tailwind:** Agilidade na construção de layouts e responsividade nativa.  
-- **styled-components:** Estilo encapsulado, reaproveitamento e facilidade na manutenção.  
-- **TypeScript:** Redução de erros e melhoria na qualidade do código.  
-- **Padronização:** ESLint + Prettier garantem código consistente e legível.  
+- **Next.js:**  SEO amigável, ótimo desempenho, roteamento simplificado e renderização híbrida.  
+- **Tailwind:**  Agilidade na construção de layouts e responsividade nativa.  
+- **styled-components:**  Estilo encapsulado, reaproveitamento e facilidade na manutenção.  
+- **TypeScript:**  Redução de erros e melhoria na qualidade do código.  
+- **Padronização:**  ESLint + Prettier garantem código consistente e legível.  
 
 ---  
+<br>
 
 ## 🗺️ 3. Descrição das Páginas  
 
@@ -47,9 +50,9 @@ O frontend segue uma arquitetura modular, organizada para garantir escalabilidad
 | **/categories**    | Lista os posts agrupados por categoria, facilitando a navegação temática.                          |
 | **/user**          | Página do perfil do usuário. Exibe seus dados, posts cadastrados e funcionalidades específicas.     |  
 
-📌 **Sugestão:** Inserir prints de cada página mostrando a interface em funcionamento.  
 
 ---  
+<br>
 
 ## 🎨 4. Alinhamento com a Identidade Visual  
 
@@ -65,9 +68,13 @@ O frontend foi desenvolvido para refletir fielmente a identidade visual proposta
   - White (`#FFFFFF`) — Texto e fundos principais.  
   - Black (`#000000`) — Textos, ícones e elementos de contraste.  
 
+<br>
+
 ### 🔡 Tipografia  
 - **Lora:** Títulos, logotipo e headers.  
 - **Poppins:** Textos corridos, descrições e conteúdos.  
+
+<br>
 
 ### 🖌️ Layout e Hierarquia Visual  
 - Uso consistente de espaçamentos e grid responsivo.  
@@ -77,11 +84,11 @@ O frontend foi desenvolvido para refletir fielmente a identidade visual proposta
 📌 **Sugestão:** Inserir prints de telas como Login, Home e User para demonstrar aderência visual.  
 
 ---  
+<br>
 
 ## 🧠 5. Padrões de Código, Organização e Componentes  
 
 ### 🏗️ Componentização  
-
 
 ### 🔥 Boas Práticas Adotadas  
 - **Componentização:** Cada parte da interface é separada em componentes isolados e reaproveitáveis.  
@@ -94,15 +101,20 @@ O frontend foi desenvolvido para refletir fielmente a identidade visual proposta
 - **Nomenclatura:**  
   - Componentes: `PascalCase`  
   - Funções e variáveis: `camelCase`  
+
 - **Arquivos:**  
   - Componentes com extensão `.tsx`  
   - Estilos globais no diretório `/styles`  
   - Tipos globais em `/types`  
+
 - **Organização:** Cada componente possui sua própria pasta quando necessário, contendo:  
   - `index.tsx` — Código do componente.  
   - `styles.ts` — Estilização específica.  
   - `types.ts` — Tipagem específica (quando aplicável).  
 
+
+![image](https://github.com/user-attachments/assets/4ce7b90b-7636-4245-98ef-4327ba96cd0a)
+_(exemplo visual - Home Page (page.tsx)_
 ---  
 
 ## ✅ Conclusão  
