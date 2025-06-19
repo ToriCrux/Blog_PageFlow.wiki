@@ -118,7 +118,6 @@ O frontend foi desenvolvido para refletir fielmente a identidade visual proposta
   <sub>(exemplo visual - Home Page (page.tsx)</sub>
 
 <br>
----  
 <br>
 
 ## ✅ Conclusão  
