@@ -82,22 +82,22 @@ Ao longo de toda a contrução do layout, foi feito uso consistente de espaçame
 Abaixo conseguimos ver a aplicação de todos os conceitos e definições no site de fato desenvolvido.
 
 ![image](https://github.com/user-attachments/assets/50a4687c-e91a-45cc-92f8-ac4baf6b24d6)
-  <sub>(exemplo visual - Página Cadastro</sub>
+  <sub>(exemplo visual - Página Cadastro)</sub>
 
 ![image](https://github.com/user-attachments/assets/ee9809cf-449e-40f8-ad8b-5a7ea0048e8b)
-  <sub>(exemplo visual - Página Login</sub>
+  <sub>(exemplo visual - Página Login)</sub>
 
 ![image](https://github.com/user-attachments/assets/1bf6994c-b1c2-4cc8-a34c-a5762520435f)
-  <sub>(exemplo visual - Página Home</sub>
+  <sub>(exemplo visual - Página Home)</sub>
 
 ![image](https://github.com/user-attachments/assets/ca285532-63a6-4dea-b6fe-f82f2d641bee)
-  <sub>(exemplo visual - Página de Categorias</sub>
+  <sub>(exemplo visual - Página de Categorias)</sub>
 
 ![image](https://github.com/user-attachments/assets/7b27bc8d-f0ac-483a-af3b-02d654ca539f)
-  <sub>(exemplo visual - Página de Categorias abrindo pelo agrupamento da categoria "Uncategorized"</sub>
+  <sub>(exemplo visual - Página de Categorias abrindo pelo agrupamento da categoria "Uncategorized")</sub>
 
 ![image](https://github.com/user-attachments/assets/dbfd9bb6-1ca8-4ae8-a442-79169db897e7)
-  <sub>(exemplo visual - Página de Usuário</sub>
+  <sub>(exemplo visual - Página de Usuário)</sub>
 
 ---  
 <br>
@@ -114,7 +114,7 @@ Abaixo conseguimos ver a aplicação de todos os conceitos e definições no sit
 - **Responsividade** - Layout mobile-first garantido via Tailwind.
 
 ![image](https://github.com/user-attachments/assets/f9c28297-9932-4152-9300-ebdb922f58bd)
-  <sub>(exemplo visual - Home Page (page.tsx)</sub>
+  <sub>(exemplo visual - Home Page (page.tsx))</sub>
 
 ### 📜 Convenções de Código  
 - **Padrões de Nomenclatura:**  
@@ -144,7 +144,7 @@ O projeto foi estruturado para ter uma camada dedicada à integração com o bac
 ![image](https://github.com/user-attachments/assets/ad96da2d-3f2e-4c8c-83b4-7bdbcd595b73)
 
 ![image](https://github.com/user-attachments/assets/3eb47ff1-aeb8-47b2-b224-eda4e25455e8)
-  <sub>(exemplo visual - GetComents.tsx</sub>
+  <sub>(exemplo visual - GetComents.tsx)</sub>
 
 Essa separação permite que o código fique mais limpo, modular e fácil de entender, seguindo o princípio de responsabilidade única.
 
