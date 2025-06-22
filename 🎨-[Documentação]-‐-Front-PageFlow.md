@@ -124,7 +124,7 @@ Durante todo o código foi adotada a consistência nos nomes de arquivos, funç�
 Cada componente fica dentro de sua própria pasta, assim a estrutura robusta apresenta uma organização clara e intuitiva onde cada pasta armazena os estilos próprios, a lógica e a tipagem específica.
 
 - **Organização** - Cada componente possui sua própria pasta, contendo:  
-  - `index.tsx` — Código do componente.  
+  - `page.tsx` — Código do componente.  
   - `styles.ts` — Estilização específica.  
   - `types.ts` — Tipagem específica (quando aplicável). 
 
