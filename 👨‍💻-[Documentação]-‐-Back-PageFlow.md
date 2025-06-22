@@ -30,31 +30,31 @@ O backend está localizado na pasta `PageFlow-api` e segue uma arquitetura basea
 ### ⭐ Vantagens
 
 - **Spring Boot** 
- - Reduz drasticamente o tempo de desenvolvimento eliminando configurações manuais extensas.
- - Promove suporte nativo a starters (pacotes prontos que encapsulam dependências comuns).
- - Permite rodar a aplicação diretamente (java -jar) sem necessidade de servidor externo.
- - Entrega uma arquitetura escalável e pronta para produção desde o início.
+   - Reduz drasticamente o tempo de desenvolvimento eliminando configurações manuais extensas.
+   - Promove suporte nativo a starters (pacotes prontos que encapsulam dependências comuns).
+   - Permite rodar a aplicação diretamente (java -jar) sem necessidade de servidor externo.
+   - Entrega uma arquitetura escalável e pronta para produção desde o início.
 
 - **Spring Security**
- _ Abordagem robusta para segurança de aplicações.
- _ Integração direta com autenticação baseada em tokens (JWT), eliminando dependência de sessões e cookies.
- _ Controle fino de permissões através de anotações (@PreAuthorize, @Secured) e configuração de filtros.
- _ Proteção contra ameaças comuns na web (CSRF, brute force, injection).
+   - Abordagem robusta para segurança de aplicações.
+   - Integração direta com autenticação baseada em tokens (JWT), eliminando dependência de sessões e cookies.
+   - Controle fino de permissões através de anotações (@PreAuthorize, @Secured) e configuração de filtros.
+   - Proteção contra ameaças comuns na web (CSRF, brute force, injection).
 
 - **Spring Data JPA**
- - Reduz a escrita de código SQL e DAOs manuais.
- - Permite criar consultas personalizadas apenas declarando métodos com nomes específicos (findByTitleContaining, findByAuthorAndDate).
- - Suporte a relacionamentos (@OneToMany, @ManyToOne) e transações automáticas.
+   - Reduz a escrita de código SQL e DAOs manuais.
+   - Permite criar consultas personalizadas apenas declarando métodos com nomes específicos (findByTitleContaining, findByAuthorAndDate).
+   - Suporte a relacionamentos (@OneToMany, @ManyToOne) e transações automáticas.
 
 - **Lombok**
- - Reduz em até 50% a quantidade de linhas de código nas classes de modelo e DTO.
- - Melhora a legibilidade e manutenção do código, mantendo foco na lógica de negócio.
- - Evita erros humanos ao gerar manualmente métodos como equals() e hashCode().
+   - Reduz em até 50% a quantidade de linhas de código nas classes de modelo e DTO.
+   - Melhora a legibilidade e manutenção do código, mantendo foco na lógica de negócio.
+   - Evita erros humanos ao gerar manualmente métodos como equals() e hashCode().
  
 - **Banco H2**
- - Banco leve, rápido e fácil de configurar.
- - Ótimo para desenvolvimento local e testes automatizados, já que os dados podem ser carregados em memória e descartados a cada execução.
- - Possui console web acessível (/h2-console) para visualização e manipulação manual dos dados durante o desenvolvimento.
+   - Banco leve, rápido e fácil de configurar.
+   - Ótimo para desenvolvimento local e testes automatizados, já que os dados podem ser carregados em memória e descartados a cada execução.
+   - Possui console web acessível (/h2-console) para visualização e manipulação manual dos dados durante o desenvolvimento.
 
 ---
 <br>
