@@ -5,7 +5,7 @@ Este documento descreve a arquitetura, estrutura, funcionamento, padrões e alin
 ---  
 <br>
 
-## 🏗️ 1. Estrutura Geral do Frontend  
+## 1. Estrutura Geral do Frontend  
 
 O frontend segue uma arquitetura modular, organizada para garantir escalabilidade, facilidade de manutenção e aderência às boas práticas de desenvolvimento.  
 
@@ -16,7 +16,7 @@ O frontend segue uma arquitetura modular, organizada para garantir escalabilidad
 ---  
 <br>
 
-## 🚀 2. Tecnologias e Bibliotecas Utilizadas  
+## 2. Tecnologias e Bibliotecas Utilizadas  
 
 | Tecnologia        | Descrição                                                           |
 |-------------------|---------------------------------------------------------------------|
@@ -39,7 +39,7 @@ O frontend segue uma arquitetura modular, organizada para garantir escalabilidad
 ---  
 <br>
 
-## 🗺️ 3. Descrição das Páginas  
+## 3. Descrição das Páginas  
 
 | Página             | Descrição                                                                                           |
 |--------------------|-----------------------------------------------------------------------------------------------------|
@@ -53,7 +53,7 @@ O frontend segue uma arquitetura modular, organizada para garantir escalabilidad
 ---  
 <br>
 
-## 🎨 4. Alinhamento com a Identidade Visual  
+## 4. Alinhamento com a Identidade Visual  
 
 O frontend foi desenvolvido para refletir fielmente a identidade visual proposta, garantindo consistência, acessibilidade e modernidade. Contudo, ainda há funcionalidade que não foram implementadas conforme a proposta de identidade visual devido tempo de desenvolvimento.
 
@@ -102,7 +102,7 @@ Abaixo conseguimos ver a aplicação de todos os conceitos e definições no sit
 ---  
 <br>
 
-## 🧠 5. Padrões de Código, Organização e Componentes  
+## 5. Padrões de Código, Organização e Componentes  
 
 ### 🏗️ Componentização  
 
@@ -132,7 +132,7 @@ Cada componente fica dentro de sua própria pasta, assim a estrutura robusta apr
 
 <br>
 
-## 🧠 6. APIs e Integração com o Backend 
+## 6. APIs e Integração com o Backend 
 
 O projeto foi estruturado para ter uma camada dedicada à integração com o backend, localizada na pasta API. Nessa pasta, cada funcionalidade relacionada à comunicação com o servidor está organizada em arquivos separados, facilitando a manutenção e a escalabilidade.
 
