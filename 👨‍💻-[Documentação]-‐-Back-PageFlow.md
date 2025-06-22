@@ -217,9 +217,8 @@ O backend não depende apenas de testes manuais: há cobertura para as regras de
 
 ![image](https://github.com/user-attachments/assets/6d4c4171-ca99-417d-bc30-ecf84d9d5363)
 
-
-
 <br>
+
 ### 📂 Pasta `test/dto`
 
 | Classe de Teste                   | O que os testes validam/verificam                                                                                                                                                                                                                                                                              |
@@ -233,6 +232,7 @@ O backend não depende apenas de testes manuais: há cobertura para as regras de
 
 ![image](https://github.com/user-attachments/assets/0a84206b-5a87-4cc1-b275-3c636f6b88ca)
 
+<br>
 
 ### 📂 Pasta `test/entities`
 
@@ -244,10 +244,9 @@ O backend não depende apenas de testes manuais: há cobertura para as regras de
 | **CategoryTests**                   | - Valida que categorias são corretamente salvas no banco.<br> - Verifica se as categorias estão corretamente associadas aos posts.<br> - Testa constraints como nome obrigatório, tamanho mínimo/máximo e unicidade, garantindo a integridade e qualidade dos dados no banco.                                                   |
 | **PasswordResetTokenTests**         | - Testa a entidade `PasswordResetToken`, que gerencia tokens para recuperação de senha.<br> - Valida constraints como validade do token, associação correta com o usuário (`User`) e expiração.<br> - Garante que tokens não podem ser criados sem um usuário associado.<br> - Verifica comportamento de validade e expiração.     |
 
-
 ![image](https://github.com/user-attachments/assets/69843162-61c9-43ee-81d1-797343ec6ded)
 
-
+<br>
 
 ### 📂 Pasta `test/repository`
 
@@ -257,6 +256,7 @@ O backend não depende apenas de testes manuais: há cobertura para as regras de
 
 ![image](https://github.com/user-attachments/assets/ebf6f5b9-ec1f-4a93-a61f-87acb14ee2b9)
 
+<br>
 
 ### 📂 Pasta `test/TestSecurityConfig.java`
 
@@ -264,6 +264,7 @@ O backend não depende apenas de testes manuais: há cobertura para as regras de
 |-----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **TestSecurityConfig.java**       | - Fornece uma configuração de segurança personalizada utilizada exclusivamente durante a execução dos testes.<br> - Desativa autenticação e filtros de segurança, como validação de JWT.<br> - Permite que os testes foquem no comportamento dos controllers, endpoints e regras de negócio, sem interferência da camada de segurança.<br> - Usada como suporte em testes de integração e testes de controllers. |
 
+<br>
 
 ### 📂 Pasta `test/PageFlowApplicationTests.java`
 
