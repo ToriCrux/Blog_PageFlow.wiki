@@ -36,10 +36,10 @@ O backend está localizado na pasta `PageFlow-api` e segue uma arquitetura basea
  - Entrega uma arquitetura escalável e pronta para produção desde o início.
 
 - **Spring Security**
- - Abordagem robusta para segurança de aplicações.
- - Integração direta com autenticação baseada em tokens (JWT), eliminando dependência de sessões e cookies.
- - Controle fino de permissões através de anotações (@PreAuthorize, @Secured) e configuração de filtros.
- - Proteção contra ameaças comuns na web (CSRF, brute force, injection).
+ _ Abordagem robusta para segurança de aplicações.
+ _ Integração direta com autenticação baseada em tokens (JWT), eliminando dependência de sessões e cookies.
+ _ Controle fino de permissões através de anotações (@PreAuthorize, @Secured) e configuração de filtros.
+ _ Proteção contra ameaças comuns na web (CSRF, brute force, injection).
 
 - **Spring Data JPA**
  - Reduz a escrita de código SQL e DAOs manuais.
