@@ -111,9 +111,13 @@ Segue alguns exemplos visuais de trechos dos códigos presentes na pasta `main`:
 ![image](https://github.com/user-attachments/assets/6b7a8baa-d5c1-4a3f-95be-a5cee565ebb1)
   <sub>(exemplo - Trecho da classe "PostRepository.java", presente na pasta Repository, que permite buscas, persistências e deleções no banco sem implementação manual.)</sub>
 
+<br>
+
 ### 📄 Pasta `main/resources`
 
 - **application.properties** - Configurações da aplicação (porta, credenciais do banco, JWT, etc).
+
+<br>
 
 ### 🧪 Pasta `test/java/br.edu.infnet.pageflow`
 
@@ -201,86 +205,73 @@ O backend não depende apenas de testes manuais: há cobertura para as regras de
 
 ### 📂 Pasta `test/controller`
 
-| Classe de Teste | O que os testes validam/verificam             
-|-----------------|------------------------|
-|PostControllerTest  | - Valida se os endpoints /api/v1/posts estão funcionando corretamente.
-- Testa operações como listar posts e criar posts.
-- Verifica os status HTTP (200 OK, 201 Created), o formato e o conteúdo da resposta JSON.
-- Testa a integração do controller com o serviço (mockado).
-- Valida se o JWT está sendo exigido e interpretado corretamente no header.  |
-|UserControllerTest  | - Testa os endpoints relacionados aos usuários, como /register e /login.
-- Verifica se o cadastro de usuário funciona corretamente e se o login gera um token válido.
-- Valida respostas HTTP (201 Created, 200 OK, 400 Bad Request para dados inválidos).  |
-|CategoryControllerTest  | - Testa os endpoints de categorias (/api/v1/categories).
-- Verifica a criação de uma nova categoria e a listagem.
-- Valida a resposta, status HTTP e se as categorias retornadas estão corretas.  |
-|CommentControllerTest| - Testa os endpoints de comentários (/api/v1/comments).
-- Valida a criação e deleção de comentários.
-- Verifica os retornos HTTP e se as regras de permissão estão sendo aplicadas corretamente (ex.: não permitir deletar comentário de outro usuário).  |
-|TagControllerTest  | - Testa a criação e listagem de tags (/api/v1/tags).
-- Verifica status HTTP e formato das respostas.
-- Garante que as tags são corretamente criadas e retornadas na API. |
+| Classe de Teste             | O que os testes validam/verificam                                                                                                                                                                                                                                                                                                   |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **AuthControllerTest**      | - Testa os endpoints de autenticação, como `/api/v1/auth/login` e `/api/v1/auth/register`.<br> - Valida se o processo de login gera corretamente um token JWT válido quando as credenciais estão corretas.<br> - Verifica se o cadastro de novos usuários funciona corretamente.<br> - Testa respostas HTTP (`200 OK`, `201 Created`, `400 Bad Request`, `401 Unauthorized`) de acordo com o cenário.<br> - Garante que erros de autenticação, como e-mail ou senha incorretos, são tratados adequadamente. |
+| **PostControllerTest**      | - Valida se os endpoints `/api/v1/posts` estão funcionando corretamente.<br> - Testa operações como listar posts e criar posts.<br> - Verifica os status HTTP (`200 OK`, `201 Created`), o formato e o conteúdo da resposta JSON.<br> - Testa a integração do controller com o serviço (mockado).<br> - Valida se o JWT está sendo exigido e interpretado corretamente no header. |
+| **UserControllerTest**      | - Testa os endpoints relacionados aos usuários, como `/api/v1/users`.<br> - Valida operações como listar usuários e buscar dados de um usuário específico.<br> - Verifica respostas HTTP (`200 OK`, `404 Not Found`).<br> - Garante que os dados retornados estão corretos e formatados conforme esperado.                                                            |
+| **CategoryControllerTest**  | - Testa os endpoints de categorias (`/api/v1/categories`).<br> - Verifica a criação de uma nova categoria e a listagem.<br> - Valida a resposta, status HTTP e se as categorias retornadas estão corretas.<br> - Garante que não seja possível criar categorias com dados inválidos (ex.: nome vazio).                                                              |
+| **CommentControllerTest**   | - Testa os endpoints de comentários (`/api/v1/comments`).<br> - Valida a criação e deleção de comentários.<br> - Verifica os retornos HTTP e se as regras de permissão estão sendo aplicadas corretamente (ex.: não permitir deletar comentário de outro usuário).<br> - Testa se comentários são corretamente associados a posts e usuários.            |
+| **TagControllerTest**       | - Testa a criação e listagem de tags (`/api/v1/tags`).<br> - Verifica status HTTP e formato das respostas.<br> - Garante que as tags são corretamente criadas, listadas e associadas a posts.<br> - Valida se não é possível criar tags com dados inválidos (ex.: nome vazio ou nulo).  
+                                             |
 
+![image](https://github.com/user-attachments/assets/6d4c4171-ca99-417d-bc30-ecf84d9d5363)
+
+
+
+<br>
 ### 📂 Pasta `test/dto`
 
-| Classe de Teste | O que os testes validam/verificam             
-|-----------------|------------------------|
-|PostRequestTest  | - Valida constraints aplicadas no DTO PostRequest.
-- Garante que campos como title, content e categoryId não estejam nulos ou em branco.
-- Verifica se erros são lançados corretamente quando dados inválidos são fornecidos.  |
-|LoginRequestTest  | - Valida as restrições de dados no DTO LoginRequest.
-- Testa se e-mails inválidos e senhas vazias são corretamente rejeitados.  |
-|RegisterRequestTest  | - Testa se o DTO para cadastro de usuário (RegisterRequest) possui validações como @Email, @NotBlank nos campos name, email e password.
-- Garante que usuários não podem ser cadastrados com dados inválidos.  |
-|CategoryRequestTest  | - Valida se a criação de categorias exige um nome válido e não permite nome vazio ou nulo.  |
-|CommentRequestTest  | - Garante que comentários não sejam criados com campos vazios (ex.: texto do comentário).
-- Verifica a integridade dos dados no DTO.  |
+| Classe de Teste                   | O que os testes validam/verificam                                                                                                                                                                                                                                                                              |
+|------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **PostRequestDtoTests**            | - Valida constraints aplicadas no DTO `PostRequest`.<br> - Garante que campos como `title`, `content` e `categoryId` não estejam nulos ou em branco.<br> - Verifica se erros são lançados corretamente quando dados inválidos são fornecidos.                                                                  |
+| **LoginRequestDtoTests**           | - Valida as restrições de dados no DTO `LoginRequest`.<br> - Testa se e-mails inválidos e senhas vazias são corretamente rejeitados.<br> - Garante que os dados de login estejam no formato adequado antes de serem processados.                                                                                |
+| **LoginResponseDtoTests**          | - Verifica se o DTO `LoginResponse` retorna corretamente os dados após autenticação, como token JWT, informações básicas do usuário e possíveis mensagens.<br> - Garante que todos os campos do DTO estão presentes e bem formatados para a resposta de login.                                                  |
+| **SignupRequestTests**             | - Testa se o DTO de cadastro de usuário (`SignupRequest`) possui validações como `@Email`, `@NotBlank` e tamanho mínimo nos campos `name`, `email` e `password`.<br> - Garante que não é possível cadastrar usuários com dados inválidos.<br> - Verifica as mensagens de erro em caso de falha na validação. |
+| **NewPasswordRequestDtoTests**     | - Valida os dados do DTO `NewPasswordRequest`, utilizado para alteração de senha.<br> - Garante que campos como `newPassword` e `confirmPassword` não estejam nulos, em branco ou inválidos.<br> - Verifica se a senha nova atende aos critérios de tamanho e formatação.                                       |
+| **ResetPasswordRequestTests**      | - Testa se o DTO `ResetPasswordRequest` valida corretamente campos como `email` e tokens de redefinição de senha.<br> - Garante que e-mails inválidos ou ausentes sejam rejeitados.<br> - Valida integridade dos dados antes de permitir a redefinição da senha.                                              |
+
+![image](https://github.com/user-attachments/assets/0a84206b-5a87-4cc1-b275-3c636f6b88ca)
+
 
 ### 📂 Pasta `test/entities`
 
-| Classe de Teste | O que os testes validam/verificam             
-|-----------------|------------------------|
-|BlogUserTests  | - Valida a integridade dos dados na entidade User.
-- Testa geração de IDs válidos, usernames e e-mails válidos.
-- Garante que não sejam aceitos usernames vazios e e-mails fora do padrão.
-- Usa testes baseados em propriedades (Property-based testing) para gerar uma ampla gama de dados.  |
-|PostEntityTest  | - Testa se a entidade Post é corretamente persistida.
-- Valida relacionamentos com User e Category.
-- Verifica se constraints como @NotNull estão funcionando.
-- Testa se operações básicas (salvar, buscar) funcionam corretamente no banco.  |
-|CommentEntityTest  | - Testa persistência da entidade Comment.
-- Verifica se o comentário está corretamente associado a um Post e a um User.
-- Valida constraints e integridade dos dados.  |
-|CategoryEntityTest  | - Valida que categorias são corretamente salvas e associadas aos posts.
-- Testa constraints (nome obrigatório, tamanho).  |
-|TagEntityTest  | - Testa a persistência da entidade Tag.
-- Verifica se a entidade está corretamente relacionada com os posts.
-- Valida as constraints básicas da entidade.  |
+| Classe de Teste                    | O que os testes validam/verificam                                                                                                                                                                                                                                                                                          |
+|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **BlogUserTests**                   | - Valida a integridade dos dados na entidade `User`.<br> - Testa geração de IDs válidos, usernames e e-mails válidos.<br> - Garante que não sejam aceitos usernames vazios e e-mails fora do padrão.<br> - Utiliza **Property-based Testing** para gerar uma grande variedade de dados e testar robustez e consistência dos dados. |
+| **PostTests**                       | - Testa se a entidade `Post` é corretamente persistida no banco.<br> - Valida os relacionamentos com `User` e `Category`.<br> - Verifica se constraints como `@NotNull` estão funcionando corretamente.<br> - Testa operações básicas como salvar, buscar e deletar registros no banco, garantindo integridade dos dados.     |
+| **CommentTests**                    | - Testa a persistência da entidade `Comment`.<br> - Verifica se o comentário está corretamente associado a um `Post` e a um `User`.<br> - Valida constraints como `@NotNull` e a integridade dos dados persistidos.<br> - Garante que comentários não sejam criados sem referência a um post ou a um usuário válido.    |
+| **CategoryTests**                   | - Valida que categorias são corretamente salvas no banco.<br> - Verifica se as categorias estão corretamente associadas aos posts.<br> - Testa constraints como nome obrigatório, tamanho mínimo/máximo e unicidade, garantindo a integridade e qualidade dos dados no banco.                                                   |
+| **PasswordResetTokenTests**         | - Testa a entidade `PasswordResetToken`, que gerencia tokens para recuperação de senha.<br> - Valida constraints como validade do token, associação correta com o usuário (`User`) e expiração.<br> - Garante que tokens não podem ser criados sem um usuário associado.<br> - Verifica comportamento de validade e expiração.     |
+
+
+![image](https://github.com/user-attachments/assets/69843162-61c9-43ee-81d1-797343ec6ded)
+
+
 
 ### 📂 Pasta `test/repository`
 
-| Classe de Teste | O que os testes validam/verificam             
-|-----------------|------------------------|
-|PostRepositoryTest  | - Testa métodos como findByTitleContaining.
-- Valida se é possível salvar, buscar, atualizar e deletar posts.
-- Verifica integridade dos dados na camada de persistência.  |
-|UserRepositoryTest  | - Valida operações básicas no repositório de usuários.
-- Testa busca por e-mail (findByEmail) e verifica unicidade de e-mails.  |
-|CategoryRepositoryTest  | - Testa persistência de categorias.
-- Verifica se categorias podem ser corretamente buscadas por nome, ID ou listadas.  |
-|CommentRepositoryTest  | - Valida se é possível salvar, buscar e deletar comentários.
-- Testa métodos específicos para buscar comentários por post ou por usuário.  |
-|TagRepositoryTest  | - Testa CRUD da entidade Tag.
-- Verifica persistência e busca de tags associadas a posts.  |
+| Classe de Teste             | O que os testes validam/verificam                                                                                                                                                                                                                                                                                                |
+|-----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **UserRepositoryTest**      | - Testa a operação de busca de usuários através do método `findByEmail`.<br> - Verifica se, ao salvar um usuário no banco, ele pode ser corretamente recuperado usando o e-mail.<br> - Valida que, quando é feita uma busca por um e-mail inexistente, o resultado retorna vazio (`Optional.empty()`), comprovando o comportamento esperado.<br> - Garante que a operação de persistência está funcionando corretamente, assegurando a integridade dos dados na camada de repositório. |
+
+![image](https://github.com/user-attachments/assets/ebf6f5b9-ec1f-4a93-a61f-87acb14ee2b9)
+
 
 ### 📂 Pasta `test/TestSecurityConfig.java`
 
-| Classe de Teste | O que os testes validam/verificam             
-|-----------------|------------------------|
-|TestSecurityConfig.java  | - Configura um ambiente de segurança simplificado para testes.
-- Desativa filtros reais de segurança como autenticação JWT.
-- Permite que os testes foquem no comportamento dos endpoints, DTOs e entidades sem a complexidade da autenticação real.
-- Usado principalmente nos testes de controller e integração.  |
+| Classe de Teste                  | O que os testes validam/verificam                                                                                                                                                                                                                                                           |
+|-----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **TestSecurityConfig.java**       | - Fornece uma configuração de segurança personalizada utilizada exclusivamente durante a execução dos testes.<br> - Desativa autenticação e filtros de segurança, como validação de JWT.<br> - Permite que os testes foquem no comportamento dos controllers, endpoints e regras de negócio, sem interferência da camada de segurança.<br> - Usada como suporte em testes de integração e testes de controllers. |
+
+
+### 📂 Pasta `test/PageFlowApplicationTests.java`
+
+| Classe de Teste                  | O que os testes validam/verificam                                                                                                                                                                                                                                                          |
+|-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **PageFlowApplicationTests.java** | - Realiza um **Smoke Test**, verificando se o contexto da aplicação Spring Boot é carregado corretamente.<br> - Garante que todas as configurações, dependências, beans e contexto estão funcionando sem erros.<br> - Não testa regras de negócio, dados ou endpoints.<br> - Serve como uma validação inicial da saúde da aplicação, garantindo que ela é capaz de iniciar corretamente. |
+
+
 
 <br>
 <br>
