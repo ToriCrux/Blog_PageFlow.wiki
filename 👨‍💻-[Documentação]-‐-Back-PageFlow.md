@@ -4,7 +4,7 @@ Este documento descreve a organização, funcionamento, padrões e testes do bac
 
 ---
 
-## 🏗️ 1. Estrutura Geral do Backend
+## 1. Estrutura Geral do Backend
 
 O backend está localizado na pasta `PageFlow-api` e segue uma arquitetura baseada em camadas, altamente coesa e com responsabilidade bem definida.
 
@@ -14,7 +14,7 @@ O backend está localizado na pasta `PageFlow-api` e segue uma arquitetura basea
 ---
 <br>
 
-## 🚀 2. Tecnologias e Bibliotecas Utilizadas
+## 2. Tecnologias e Bibliotecas Utilizadas
 
 | Tecnologia       | Descrição                                                     |
 |------------------|---------------------------------------------------------------|
@@ -59,7 +59,32 @@ O backend está localizado na pasta `PageFlow-api` e segue uma arquitetura basea
 ---
 <br>
 
-## 📂 3. Detalhamento das Pastas `main` e `test`
+## 3. Funcionamento dos Códigos
+
+No backend do projeto PageFlow, está toda a base lógica e estrutural que sustenta o funcionamento do blog. É aqui que são desenvolvidas e processadas todas as regras de negócio que garantem o fluxo correto das informações, desde a criação de usuários até a publicação, organização e interação com os posts.
+Seu principal objetivo é oferecer uma API que permita a gestão completa do blog, incluindo funcionalidades como:
+
+- Cadastro, autenticação e gerenciamento de usuários, garantindo acesso seguro e individualizado através de autenticação via JWT (Json Web Token).
+- Publicação e gestão de posts, permitindo que usuários cadastrados possam criar, editar, listar e excluir conteúdos de forma segura.
+- Classificação e organização dos posts, através da associação com categorias, possibilitando filtros temáticos dentro da plataforma.
+- Gerenciamento de comentários, permitindo que usuários interajam nos posts de forma moderada.
+- Sistema de tags, oferecendo maior flexibilidade na organização e busca de conteúdos.
+- Controle de permissões, garantindo que apenas usuários autenticados consigam realizar operações sensíveis, como criar, editar ou deletar posts e comentários.
+
+Além disso, o backend foi pensado para que qualquer dado que chega da interface do usuário (frontend) passe por processos de:
+
+- **Validação** - Assegurando que os dados sejam coerentes, completos e no formato correto (ex.: e-mails válidos, campos obrigatórios preenchidos, etc.).
+- **Processamento** - Aplicação das regras de negócio (ex.: garantir que um post esteja vinculado a uma categoria válida ou que só o autor de um post possa editá-lo).
+- **Persistência** - Salvamento no banco de dados de forma relacional, mantendo a integridade e os relacionamentos entre os dados.
+- **Retorno estruturado** - Envio das respostas para o frontend, sempre no formato de objetos claros, seguros e bem definidos.
+
+O backend é totalmente orientado a APIs RESTful, ou seja, cada entidade possui endpoints específicos para realização de operações como criação, leitura, atualização e remoção (CRUD). Todas essas operações estão protegidas por mecanismos de segurança que garantem que apenas usuários devidamente autenticados possam acessar os dados sensíveis.
+Em resumo, o backend do PageFlow é responsável por dar vida ao blog, estruturando, organizando e protegendo todos os dados, além de garantir que todas as funcionalidades sejam executadas corretamente segundo as regras definidas para o projeto.
+
+---
+<br>
+
+## 4. Detalhamento das Pastas `main` e `test`
 
 ### 📦 Pasta `main/java/br.edu.infnet.pageflow`
 
@@ -75,88 +100,187 @@ O backend está localizado na pasta `PageFlow-api` e segue uma arquitetura basea
 | **DataLoader.java**| Classe utilitária que ao  iniciar a aplicação, executa uma rotina que popula o banco H2.        |
 | **PageFlowApplication.java** | Classe principal do projeto. Possui a anotação @SpringBootApplication que inicia toda a aplicação Spring Boot. Este arquivo é o ponto de entrada da aplicação, responsável por escanear os pacotes, iniciar os beans, configuração do contexto e rodar a aplicação (main).          |
 
+Segue alguns exemplos visuais de trechos dos códigos presentes na pasta `main`:
+
+![image](https://github.com/user-attachments/assets/dcab3b84-80a5-4c54-9950-84027b2f3b48)
+  <sub>(exemplo - Trecho da classe "PostController.java", presente na pasta Controller, que recebe requisições HTTP, aciona os métodos da camada service e retorna DTOs como reposta.)</sub> 
+
+![image](https://github.com/user-attachments/assets/f70ce91e-6c88-4d0f-9807-1128515e72a7)
+  <sub>(exemplo - Trecho da classe "PostRequest.java", presente na pasta DTO, que valida dados de entrada e define oo que é necessário para criar um post.)</sub> 
+
+![image](https://github.com/user-attachments/assets/6b7a8baa-d5c1-4a3f-95be-a5cee565ebb1)
+  <sub>(exemplo - Trecho da classe "PostRepository.java", presente na pasta Repository, que permite buscas, persistências e deleções no banco sem implementação manual.)</sub>
+
 ### 📄 Pasta `main/resources`
 
-- **application.properties**: Configurações da aplicação (porta, credenciais do banco, JWT, etc).
+- **application.properties** - Configurações da aplicação (porta, credenciais do banco, JWT, etc).
 
 ### 🧪 Pasta `test/java/br.edu.infnet.pageflow`
 
 | Pasta/Arquivo      | Descrição                                                                 |
 |--------------------|---------------------------------------------------------------------------|
-| **controller**     | Testes dos endpoints HTTP (testa retorno, status, autenticação, etc).    |
-| **dto**            | Validação das estruturas de dados utilizadas na troca de informações.    |
-| **entities**       | Testes de persistência e comportamento das entidades.                    |
+| **controller**     | Contém os testes dos endpoints REST, simulando chamadas HTTP (GET, POST, PUT, DELETE). Valida o status HTTP, o corpo da resposta, se as autenticações estão funcionando corretamente e se as validações estão sendo respeitadas.    |
+| **dto**            | Testa se os objetos de transferência de dados (DTOs) estão corretamente estruturados. Verifica se os getters, setters, construtores e, principalmente, as validações com @NotBlank, @NotNull, @Size estão funcionando.    |
+| **entities**       | Valida o comportamento das entidades JPA. Testa se os mapeamentos de relacionamentos estão corretos (@ManyToOne, @OneToMany), se os constraints como @NotNull ou @Unique estão funcionando e se as entidades podem ser persistidas e recuperadas corretamente no banco.                    |
 | **repository**     | Testes das operações de CRUD diretamente nos repositórios.               |
-| **TestSecurityConfig.java** | Classe de configuração para testes simulando contexto seguro.   |
+| **TestSecurityConfig.java** | Classe de configuração especial para testes. Cria um contexto de segurança mockado ou simplificado, permitindo que testes rodem sem exigir autenticação real ou conexão com o mecanismo completo de segurança da aplicação.   |
+
+Segue alguns exemplos visuais de trechos dos códigos presentes na pasta `test`:
+
+![image](https://github.com/user-attachments/assets/352dbc7e-caf4-4a67-a7a5-87dd4a1c707f)
+  <sub>(exemplo - Trecho da classe "PostControllerTest.java", presente na pasta controller, que realiza testes para validar o funcionamento dos endpoints da API. Na imagem, é possível ver os testes de verificação do array JSON com o número correto de posts e de confirmação que os dados enviados são recebidos corretamente pelo controller.)</sub>
+
+![image](https://github.com/user-attachments/assets/a70ced90-f0af-4ef2-a5df-13cb97992571)
+  <sub>(exemplo - Trecho da classe "BlogUserTests.java", presente na pasta entities, que realiza testes de geração e validação dos dados, bem focado no CRUD. Na imagem, é possível ver os testes de geração e validação de ID de usuário, criação de usernames com caracteres válidos e validação de emails sintaticament corretos, no código há outras validações que são feitas.)</sub>
 
 ---
 <br>
 
-## 🔨 4. Funcionamento dos Códigos
-
-- **Controllers:** Recebem as requisições HTTP, validam dados e direcionam para os serviços.  
-- **DTOs:** Isolam as entidades do transporte de dados, garantindo segurança e controle do payload.  
-- **Entities:** São os modelos de dados mapeados para as tabelas no banco. Usam JPA (@Entity, @Id, etc).  
-- **Repositories:** Interfaces que estendem `JpaRepository` e executam operações CRUD automaticamente.  
-- **Services:** Implementam a lógica de negócio, incluindo validações, regras específicas e processamento dos dados.  
-- **Security:** Implementa filtros JWT, configuração de endpoints protegidos, geração e validação de tokens.  
-- **Utils:** Funções auxiliares, como manipuladores de string, validações personalizadas ou geração de dados.  
-
----
-<br>
-
-## ✍️ 5. Construção da API
+## 5. Construção da API
 
 ### 🔗 Arquitetura RESTful
 
+A API do PageFlow foi construída seguindo os princípios da arquitetura RESTful, que garante uma comunicação simples, padronizada e escalável entre o frontend e o backend.
+Cada recurso do sistema (posts, usuários, comentários, categorias e tags) é representado por uma URL única e manipulado por meio dos verbos HTTP (GET, POST, PUT, DELETE), promovendo uma interface intuitiva, limpa e de fácil integração.
+
 | Método | Endpoint              | Descrição                        |
 |--------|------------------------|-----------------------------------|
-| GET    | /posts                 | Lista todos os posts             |
-| GET    | /posts/{id}            | Busca um post específico         |
-| POST   | /posts                 | Cria um novo post                |
-| PUT    | /posts/{id}            | Atualiza um post                 |
-| DELETE | /posts/{id}            | Remove um post                   |
-| ...    | (users, comments, tags, categories) | CRUD para demais entidades |
+| GET    | /api/v1/posts                |  Lista todos os posts existentes no sistema.            |
+| GET    | /api/v1/posts/{id}            | Retorna um post específico pelo seu ID.         |
+| POST   | /api/v1/posts                 | Cria um novo post. Recebe no corpo da requisição um objeto PostRequest.                |
+| PUT    | /api/v1/posts/{id}            | Atualiza os dados de um post existente.                 |
+| DELETE | /api/v1/posts/{id}            | Remove um post com base no seu ID.                   |
+| GET    | /api/v1/users | Lista todos os usuários cadastrados. |
+| GET    | /api/v1/users/{id} |  Busca informações de um usuário específico. |
+| POST    | /api/v1/users/register | Registra um novo usuário no sistema. |
+| POST    | /api/v1/users/login | Realiza login, gera e retorna um token JWT. |
+| GET    | /api/v1/categories | Lista todas as categorias disponíveis. |
+| POST    | /api/v1/categories | Cria uma nova categoria. |
+| GET    | /api/v1/comments | Lista todos os comentários. |
+| POST    | /api/v1/comments | Cria um novo comentário associado a um post. |
+| DELETE    | /api/v1/comments/{id} | Deleta um comentário |
+| GET    | /api/v1/tags | Lista todas as tags disponíveis. |
+| POST    | /api/v1/tags | Cria uma nova tag. |
+
+### 🏗️ Padrões na construção dos Endpoints
+
+- Todos os endpoints apresentam um design limpo e semântico (/posts, /categories, /comments, /tags, /users).
+- Todas as operações são claras e baseadas nos verbos HTTP.
+- A API possui respostas estruturadas em objetos JSON bem definidos, com status HTTP coerentes, como:
+   - 200 OK → Requisição bem-sucedida.
+   - 201 Created → Registro criado com sucesso.
+   - 204 No Content → Exclusão bem-sucedida, sem corpo de resposta.
+   - 400 Bad Request → Dados inválidos.
+   - 401 Unauthorized → Token inválido ou ausente.
+   - 404 Not Found → Recurso não encontrado.
+   - 500 Internal Server Error → Erro interno inesperado.
+
 
 ### 🔐 Segurança com JWT
+A API utiliza JWT (JSON Web Token) como mecanismo de autenticação e autorização.
+   - Quando um usuário realiza login (/login), ele recebe um token JWT, que representa sua identidade.
+   - Esse token deve ser enviado no header de cada requisição protegida.
 
-- Endpoints como `/login` e `/register` são públicos.  
-- Endpoints de posts, comentários, usuários, etc., requerem autenticação via token JWT no header `Authorization`.  
+### 🔓 Endpoints Públicos
+- /api/v1/users/register - Registro de novo usuário.
+- /api/v1/users/login - Geração de token para autenticação.
 
----
-<br>
+### 🔐 Endpoints Protegidos
+- Toda a API que envolve: gerenciamento de posts, criação de comentários, gerenciamento de categorias e tags e visualização de dados sensíveis dos usuários.
+- O backend bloqueia automaticamente qualquer tentativa de acesso sem token ou com token inválido, retornando 401 Unauthorized.
 
-## 🧠 6. Padrões de Código
-
-- **Padrão de Camadas:** controller → service → repository → database.  
-- **Nomenclatura:**  
-  - Classes: `PascalCase` (`PostService`, `UserController`)  
-  - Variáveis e métodos: `camelCase` (`findAll()`, `postRepository`)  
-- **Uso de Anotações Spring:**  
-  - `@RestController`, `@Service`, `@Repository`, `@Entity`, `@Autowired`, etc.  
-- **Validações:** DTOs usam `@NotBlank`, `@Size`, entre outras.  
-- **Testes:** Utilização de `@SpringBootTest`, `@DataJpaTest`, `@WebMvcTest`.  
+<br> 
 
 ---
 <br>
 
-## 🧪 7. Sobre os Testes
+## 6. Sobre os Testes
 
-- **Testes de Controller:**  
-Verificam se os endpoints estão respondendo corretamente, validando status HTTP, autenticação e retorno esperado.  
+A estrutura de testes do PageFlow garante que cada camada do backend (controller, DTO, entity, repository e segurança) seja validada de forma isolada e precisa.
+O backend não depende apenas de testes manuais: há cobertura para as regras de negócio, persistência, segurança, contratos de dados e funcionamento dos endpoints.
 
-- **Testes de Repository:**  
-Validam se os métodos de busca, inserção, atualização e deleção estão funcionando corretamente no banco.  
+### 📂 Pasta `test/controller`
 
-- **Testes de Entities:**  
-Testam o mapeamento das entidades e suas constraints (chaves, relacionamentos).  
+| Classe de Teste | O que os testes validam/verificam             
+|-----------------|------------------------|
+|PostControllerTest  | - Valida se os endpoints /api/v1/posts estão funcionando corretamente.
+- Testa operações como listar posts e criar posts.
+- Verifica os status HTTP (200 OK, 201 Created), o formato e o conteúdo da resposta JSON.
+- Testa a integração do controller com o serviço (mockado).
+- Valida se o JWT está sendo exigido e interpretado corretamente no header.  |
+|UserControllerTest  | - Testa os endpoints relacionados aos usuários, como /register e /login.
+- Verifica se o cadastro de usuário funciona corretamente e se o login gera um token válido.
+- Valida respostas HTTP (201 Created, 200 OK, 400 Bad Request para dados inválidos).  |
+|CategoryControllerTest  | - Testa os endpoints de categorias (/api/v1/categories).
+- Verifica a criação de uma nova categoria e a listagem.
+- Valida a resposta, status HTTP e se as categorias retornadas estão corretas.  |
+|CommentControllerTest| - Testa os endpoints de comentários (/api/v1/comments).
+- Valida a criação e deleção de comentários.
+- Verifica os retornos HTTP e se as regras de permissão estão sendo aplicadas corretamente (ex.: não permitir deletar comentário de outro usuário).  |
+|TagControllerTest  | - Testa a criação e listagem de tags (/api/v1/tags).
+- Verifica status HTTP e formato das respostas.
+- Garante que as tags são corretamente criadas e retornadas na API. |
 
-- **Testes de Segurança:**  
-Simulam cenários com usuários autenticados e não autenticados para garantir que as permissões estão funcionando corretamente.  
+### 📂 Pasta `test/dto`
 
-- **TestSecurityConfig.java:**  
-Classe que permite criar contexto de segurança fictício nos testes, facilitando a execução dos testes unitários sem depender de autenticação real.  
+| Classe de Teste | O que os testes validam/verificam             
+|-----------------|------------------------|
+|PostRequestTest  | - Valida constraints aplicadas no DTO PostRequest.
+- Garante que campos como title, content e categoryId não estejam nulos ou em branco.
+- Verifica se erros são lançados corretamente quando dados inválidos são fornecidos.  |
+|LoginRequestTest  | - Valida as restrições de dados no DTO LoginRequest.
+- Testa se e-mails inválidos e senhas vazias são corretamente rejeitados.  |
+|RegisterRequestTest  | - Testa se o DTO para cadastro de usuário (RegisterRequest) possui validações como @Email, @NotBlank nos campos name, email e password.
+- Garante que usuários não podem ser cadastrados com dados inválidos.  |
+|CategoryRequestTest  | - Valida se a criação de categorias exige um nome válido e não permite nome vazio ou nulo.  |
+|CommentRequestTest  | - Garante que comentários não sejam criados com campos vazios (ex.: texto do comentário).
+- Verifica a integridade dos dados no DTO.  |
 
+### 📂 Pasta `test/entities`
+
+| Classe de Teste | O que os testes validam/verificam             
+|-----------------|------------------------|
+|BlogUserTests  | - Valida a integridade dos dados na entidade User.
+- Testa geração de IDs válidos, usernames e e-mails válidos.
+- Garante que não sejam aceitos usernames vazios e e-mails fora do padrão.
+- Usa testes baseados em propriedades (Property-based testing) para gerar uma ampla gama de dados.  |
+|PostEntityTest  | - Testa se a entidade Post é corretamente persistida.
+- Valida relacionamentos com User e Category.
+- Verifica se constraints como @NotNull estão funcionando.
+- Testa se operações básicas (salvar, buscar) funcionam corretamente no banco.  |
+|CommentEntityTest  | - Testa persistência da entidade Comment.
+- Verifica se o comentário está corretamente associado a um Post e a um User.
+- Valida constraints e integridade dos dados.  |
+|CategoryEntityTest  | - Valida que categorias são corretamente salvas e associadas aos posts.
+- Testa constraints (nome obrigatório, tamanho).  |
+|TagEntityTest  | - Testa a persistência da entidade Tag.
+- Verifica se a entidade está corretamente relacionada com os posts.
+- Valida as constraints básicas da entidade.  |
+
+### 📂 Pasta `test/repository`
+
+| Classe de Teste | O que os testes validam/verificam             
+|-----------------|------------------------|
+|PostRepositoryTest  | - Testa métodos como findByTitleContaining.
+- Valida se é possível salvar, buscar, atualizar e deletar posts.
+- Verifica integridade dos dados na camada de persistência.  |
+|UserRepositoryTest  | - Valida operações básicas no repositório de usuários.
+- Testa busca por e-mail (findByEmail) e verifica unicidade de e-mails.  |
+|CategoryRepositoryTest  | - Testa persistência de categorias.
+- Verifica se categorias podem ser corretamente buscadas por nome, ID ou listadas.  |
+|CommentRepositoryTest  | - Valida se é possível salvar, buscar e deletar comentários.
+- Testa métodos específicos para buscar comentários por post ou por usuário.  |
+|TagRepositoryTest  | - Testa CRUD da entidade Tag.
+- Verifica persistência e busca de tags associadas a posts.  |
+
+### 📂 Pasta `test/TestSecurityConfig.java`
+
+| Classe de Teste | O que os testes validam/verificam             
+|-----------------|------------------------|
+|TestSecurityConfig.java  | - Configura um ambiente de segurança simplificado para testes.
+- Desativa filtros reais de segurança como autenticação JWT.
+- Permite que os testes foquem no comportamento dos endpoints, DTOs e entidades sem a complexidade da autenticação real.
+- Usado principalmente nos testes de controller e integração.  |
 
 <br>
 <br>
