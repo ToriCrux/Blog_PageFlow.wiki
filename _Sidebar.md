@@ -12,4 +12,4 @@
 # 📚 Documentation
 
 - [⭐ Home](Home)
-- [👥 Squad Information](👥 Squad Information)
+- [👥 Squad Information] (👥 Squad Information)
