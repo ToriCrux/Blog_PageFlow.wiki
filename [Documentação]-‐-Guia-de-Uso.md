@@ -61,30 +61,35 @@ docker-compose down
 
 ## 3. Executando os Testes
 
-É possível realizar os testes via Docker. Para realizar essa ação execute o comando:
+### 1️⃣ Acessando a pasta do backend
+
+Abra um novo terminal e navegue até a pasta `PageFlow-api`:
 
 ```
-docker-compose -f docker-compose.test.yml up --build
+cd path\para\acessar\oprojeto\Blog_PageFlow-main\PageFlow-api
 ```
 
----
-<br>
+### 2️⃣ Executando os testes
 
-## 4. Executando os Testes Localmente
-
-Para executar os testes localmente é necessário abrir a pasta do backend. Para isso é necessário seguir os seguintes passos:
-
-### 1️⃣ Acessando o Backend
-
-É necessário abrir o projeto na raiz através da sua IDE de preferência. Após abrir a pasta do projeto a pasta que contém o backend e a que deve ser selecionada para abrir o projeto é a 'PageFlow-api'.
-
-### 2️⃣ Rodando os Testes Localmente
-
-Uma vez que a pasta do backend esteja aberta na IDE, execute:
+No terminal, execute o comando:
 
 ```
-mvn test
+mvn verify
 ```
+
+Esse comando irá:
+- Executar todos os testes unitários e de integração configurados no backend.
+- Gerar um relatório de cobertura dos testes utilizando o JaCoCo.
+
+### 3️⃣ Parar os containers
+
+O relatório de cobertura é gerado em: **PageFlow-api\target\site\jacoco\index.html**.
+
+Abra o arquivo index.html no seu navegador para visualizar a cobertura de código, incluindo:
+- Porcentagem de cobertura por pacote, classe e método.
+- Quais linhas de código estão cobertas pelos testes e quais não estão.
+
+
 
 ---
 <br>
@@ -94,6 +99,17 @@ mvn test
 Depois de todo o processo de desenvolvimento do projeto, é esperado que todos os teste retornem um resultado de sucesso. Portanto, ao finalizar a execução dos testes, o console exibirá a mensagem de sucesso, sendo ela: **BUILD SUCESS**. Indicando assim que todos os testes passaram.
 
 Caso haja algum erro, o teste apresentará falha exibindo a mensagem: **BUILD FAILURE**. Junto com essa mensagem é apresentado um log detalhado indicando o nome da classe onde o teste falhou, além de exibir o método que apresentou essa falha e a razão do erro, o que facilita a identificação de um erro de sintaxe de código ou possível má estruturação de lógica ou entradas.
+
+### 📊 Interpretação do relatório de cobertura
+
+Ao acessar o arquivo index.html do JaCoCo, será exibida uma tabela com as seguintes informações:
+
+- **Coverage (Cov.) de Instruções** - Percentual de linhas de código efetivamente executadas durante os testes.
+- **Coverage (Cov.) de Branches** - Cobertura de estruturas condicionais (if/else, switch, etc.).
+- **Missed Instructions / Branches** - Quantidade de instruções e ramificações não testadas.
+- **Missed Lines / Methods / Classes** - Quantidade de linhas, métodos ou classes que não foram executados durante os testes.
+
+E uma leitura básica que pode ser feita é observar o percentual para cada teste. Quando o resultado varia de 0 a 45% compreendesse que a cobertura foi baixa, para casos de 46 a 65% já apresentam uma cobertura razoável e para os casos acima disso é uma boa cobertura. Contudo, também deve ser considerado o tipo de teste pois se for uma verificação muito simples e ainda sim sua validação for só razoável, há então um ponto de atenção.
 
 ---
 <br>
