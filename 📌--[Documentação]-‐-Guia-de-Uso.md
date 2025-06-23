@@ -25,14 +25,12 @@ Para rodar o projeto, você precisa ter instalado na sua máquina:
 É preciso acessar a raiz do projeto. Para isso você pode executar o seguinte comando, no PowerShell da sua máquina:
 
 ```
-bash
 path\para\acessar\oprojeto\Blog_PageFlow-main
 ```
 
 Uma vez dentro da raiz do projeto, execute:
 
 ```
-bash
 docker-compose up --build
 ```
 
@@ -55,7 +53,6 @@ Uma vez que os passos anteriores forem realizados e aparecer a mensagem abaixo n
 E ao finalizar todo o uso do blog e explorar as funcionalidade, para encerrar os containers, basta executar o seguinte comando:
 
 ```
-bash
 docker-compose down
 ```
 
@@ -67,7 +64,6 @@ docker-compose down
 É possível realizar os testes via Docker. Para realizar essa ação execute o comando:
 
 ```
-bash
 docker-compose -f docker-compose.test.yml up --build
 ```
 
@@ -87,7 +83,6 @@ Para executar os testes localmente é necessário abrir a pasta do backend. Para
 Uma vez que a pasta do backend esteja aberta na IDE, execute:
 
 ```
-bash
 mvn test
 ```
 
@@ -108,7 +103,6 @@ Caso haja algum erro, o teste apresentará falha exibindo a mensagem: **BUILD FA
 Durante a execução no Docker, os logs de execução da API, erros e testes podem ser visualizados com:
 
 ```
-bash
 docker-compose logs
 ```
 
