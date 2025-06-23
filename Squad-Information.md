@@ -7,7 +7,8 @@
 
 ## 🎨 Frontend  
 - **João Victor de Souza Oliveira**  
-- **Luiz Carlos de Souza Ardovino Ribeiro**  
+- **Luiz Carlos de Souza Ardovino Ribeiro** 
+- **Victoria Cruz da Silva** 
 
 ## 👥 Leadership  
 - **Victoria Cruz da Silva** - Team Leader (Frontend)  
