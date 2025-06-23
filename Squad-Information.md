@@ -1,8 +1,7 @@
 # 🏆 Team Members and Roles  
 
 ## 👨‍💻 Backend  
-- **Francisco Alvez Camello Neto** - Tester  
-- **Leandro Melo Braz da Silva** - Requirements Analyst  
+- **Francisco Alvez Camello Neto** - Tester 
 - **Luis Anselmo Bonarowski Dallagassa** - Requirements Analyst  
 - **Raphael Van Well** - Architect  
 
