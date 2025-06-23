@@ -94,7 +94,7 @@ Abra o arquivo index.html no seu navegador para visualizar a cobertura de códig
 ---
 <br>
 
-## 5. Interpretando os Resultados dos Testes
+## 4. Interpretando os Resultados dos Testes
 
 Depois de todo o processo de desenvolvimento do projeto, é esperado que todos os teste retornem um resultado de sucesso. Portanto, ao finalizar a execução dos testes, o console exibirá a mensagem de sucesso, sendo ela: **BUILD SUCESS**. Indicando assim que todos os testes passaram.
 
@@ -114,7 +114,7 @@ E uma leitura básica que pode ser feita é observar o percentual para cada test
 ---
 <br>
 
-## 6. Logs no Docker
+## 5. Logs no Docker
 
 Durante a execução no Docker, os logs de execução da API, erros e testes podem ser visualizados com:
 
@@ -125,7 +125,7 @@ docker-compose logs
 ---
 <br>
 
-## 7. Considerações Finais
+## Considerações Finais
 
 Para desenvolvimento, é recomendado utilizar o Docker para garantir o mesmo ambiente entre diferentes máquinas.
 
