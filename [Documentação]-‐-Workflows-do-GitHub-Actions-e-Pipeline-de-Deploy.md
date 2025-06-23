@@ -245,7 +245,7 @@ O pipeline do projeto PageFlow foi desenhado para garantir integração contínu
 
 ### 2️⃣ **Produção (`main`)** - as etapas do pipeline na produção são divididas em dois momentos:
 
-📌 Ao criar um PR ou push:
+#### 📌 Ao criar um PR ou push:
 
 🔧 O que acontece?
 
@@ -255,21 +255,19 @@ O pipeline do projeto PageFlow foi desenhado para garantir integração contínu
 
 🎯 Objetivo - Com isso se impede que um código quebrado ou mal configurado chegue ao deploy. E garante uma validação robusta da estabilidade do ambiente de produção antes da publicação.
 
-📌 Ao dar merge na `main`:
+#### 📌 Ao dar merge na `main`:
 
 🔧 O que acontece?
 
-1. **** -
-1. **** -
-1. **** -
-1. **** -
-1. **** -
+1. **Build das Imagens Docker** - backend (pageflow-api) e frontend (pageflow-front) são versionadas com latest (sempre a última) e com o hash do commit (ghcr.io/owner/pageflow-api:${{ github.sha }}).
+2. **Push das Imagens no GitHub Container Registry (GHCR)** - ambas as imagens (backend e frontend) são publicadas no registro de container do GitHub.
+3. **Login no Cluster Kubernetes** - a conexão é feita usando o secret seguro KUBE_CONFIG_DATA.
+4. **Criação/Atualização de Secrets no Kubernetes** - atualiza o secret db-secret com: POSTGRES_USER e POSTGRES_PASSWORD.
+5. **Atualização dinâmica dos manifestos YAML** - as tags das imagens nos arquivos api-deployment.yml e front-deployment.yml são atualizadas automaticamente com o hash do commit, garantindo que o deploy sempre use a versão exata que foi buildada.
+6. **Deploy no Kubernetes** - aplica todos os manifestos (kubectl apply -f k8s/). Garantindo assim que backend, front e banco de dados estejam rodando com as novas versões.
+7. **Verificação do Rollout** - Executa kubectl rollout status nos deployments, confirmando que as atualizações foram aplicadas e que os serviços estão rodando corretamente no cluster.
 
-  - Executa o **PageFlow CD**:
-    - Faz build das imagens.
-    - Publica no GitHub Container Registry.
-    - Faz deploy no Kubernetes com atualização automática das tags das imagens.
-    - Valida rollout e status do deploy.
+🎯 Objetivo - Com isso realizar o deploy da nova versão automaticamente após o merge na branch main. E garante que o ambiente de produção esteja rodando a versão mais recente e validada do código.
 
 ---
 <br>
@@ -293,8 +291,3 @@ O pipeline do projeto **PageFlow** foi desenhado para garantir:
 - Deploy contínuo em Kubernetes.
 - Validação constante de todos os ambientes (desenvolvimento e produção).
 - Alta rastreabilidade através das imagens versionadas no GitHub Container Registry.
-
----
-
-Se necessário, consulte os arquivos na pasta:
-
