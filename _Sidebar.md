@@ -5,7 +5,7 @@
 - [🎨 Documentação - Identidade Visual do Blog](%5BDocumentação%5D-‐-Identidade-Visual-do-Blog)
 - [🎨 Documentação - Front PageFlow](%5BDocumentação%5D-‐-Front-PageFlow)
 - [🧑‍💻 Documentação - Arquitetura](%5BDocumentação%5D-‐-Arquitetura)
-- [🧑‍💻 Documentação - Back PageFlow](%5BDocumentação%5D---Back-PageFlow)
+- [🧑‍💻 Documentação - Back PageFlow](%5BDocumentação%5D-‐-Back-PageFlow)
 - [📖 Documentação - Guia de Uso](%5BDocumentação%5D-‐-Guia-de-Uso)
 
 
