@@ -52,7 +52,7 @@ Esse workflow é responsável por garantir que o frontend está saudável, segue
 ### 🔹 **PageFlow CI (`pageflow-ci.yml`)**
 Pipeline de integração contínua para o ambiente de desenvolvimento, utilizado na branch dev. Portanto, valida todas as partes (backend, frontend e banco de dados) para garantir que estão todas funcionando corretamente, detecta problemas de integração antes do merge para produção e não realiza deploy (é apenas para validação e testes integrados).
 
-- ✔️ Quando roda:
+✔️ Quando roda:
   - Push na branch dev.
   - Pull Request direcionado para a branch dev.
 
@@ -69,7 +69,7 @@ Suas etapas executadas, são:
 ### 🔹 **Main CI (`main-ci.yml`)**
 Pipeline de validação pré-deploy, utilizado na branch de produção (main). Onde, é validado que a branch main está estável e funcional, além disso, atua como um Quality Gate, permitindo que apenas código saudável prossiga para o deploy.
 
-- ✔️ Quando roda:
+✔️ Quando roda:
   - Push na branch main.
   - Pull Request direcionado para a branch main.
 
@@ -85,7 +85,7 @@ Suas etapas executadas, são:
 ### 🔹 **PageFlow CD - Production (`pageflow-cd.yml`)**
 Pipeline de Deploy Contínuo (CD) utilizado após merge na branch main. Onde, é publicado as novas imagens no GitHub Container Registry, é implementado automaticamente no cluster Kubernetes e garantido que o backend, frontend e banco de dados estejam atualizados e operando corretamente.
 
-- ✔️ Quando roda:
+✔️ Quando roda:
   - Push na branch main.
 
 Suas etapas executadas, são:
@@ -242,6 +242,8 @@ O pipeline do projeto PageFlow foi desenhado para garantir integração contínu
 2. **Frontend CI é executado** - build da aplicação Next.js e execução de lint (validação de boas práticas de código).
 3. **Validação Integrada** -  todos os serviços (backend, frontend e banco) são iniciados localmente utilizando Docker Compose e as variáveis e secrets específicas do ambiente de desenvolvimento (development) são carregadas automaticamente.
 
+<br>
+<br>
 
 ### 2️⃣ **Produção (`main`)** - as etapas do pipeline na produção são divididas em dois momentos:
 
@@ -254,6 +256,8 @@ O pipeline do projeto PageFlow foi desenhado para garantir integração contínu
 3. **Validação via Docker Compose** - sobe o ambiente completo (API + Frontend + Banco) para garantir que tudo funcione corretamente na configuração de produção e utiliza as variáveis, secrets e environment production.
 
 🎯 Objetivo - Com isso se impede que um código quebrado ou mal configurado chegue ao deploy. E garante uma validação robusta da estabilidade do ambiente de produção antes da publicação.
+
+<br>
 
 #### 📌 Ao dar merge na `main`:
 
