@@ -7,7 +7,7 @@
 - [🧑‍💻 Documentação - Arquitetura](%5BDocumentação%5D-‐-Arquitetura)
 - [🧑‍💻 Documentação - Back PageFlow](%5BDocumentação%5D-‐-Back-PageFlow)
 - [📖 Documentação - Guia de Uso](%5BDocumentação%5D-‐-Guia-de-Uso)
-
+- [📖 Documentação - Workflows do GitHub Actions e Pipeline de Deploy](%5BDocumentação%5D-‐-Workflows-do-GitHub-Actions-e-Pipeline-de-Deploy)
 
 ---
 
