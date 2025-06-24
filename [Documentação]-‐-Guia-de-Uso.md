@@ -109,7 +109,18 @@ Ao acessar o arquivo index.html do JaCoCo, será exibida uma tabela com as segui
 - **Missed Instructions / Branches** - Quantidade de instruções e ramificações não testadas.
 - **Missed Lines / Methods / Classes** - Quantidade de linhas, métodos ou classes que não foram executados durante os testes.
 
-E uma leitura básica que pode ser feita é observar o percentual para cada teste. Quando o resultado varia de 0 a 45% compreendesse que a cobertura foi baixa, para casos de 46 a 65% já apresentam uma cobertura razoável e para os casos acima disso é uma boa cobertura. Contudo, também deve ser considerado o tipo de teste pois se for uma verificação muito simples e ainda sim sua validação for só razoável, há então um ponto de atenção.
+De forma geral, os percentuais podem ser interpretados assim:
+
+| Faixa de Cobertura | Interpretação                                                                                                                                         |
+|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **0% a 45%**       | Cobertura **baixa** — Testes insuficientes para garantir a qualidade do código. É um indicativo de risco técnico, especialmente em componentes críticos. |
+| **46% a 65%**      | Cobertura **razoável** — Há testes cobrindo os fluxos principais, mas pontos secundários, exceções ou ramificações podem não estar validados.          |
+| **66% a 85%**      | Cobertura **boa** — A maior parte do código está testada, incluindo cenários principais e vários cenários alternativos ou de erro.                    |
+| **86% a 100%**     | Cobertura **excelente** — Quase todo o código é exercitado pelos testes. Porém, é essencial garantir que os testes não sejam apenas quantitativos (cobertura), mas também qualitativos (assertivas corretas). |
+
+> ⚠️ **Atenção Importante:**  
+> A cobertura deve ser interpretada junto com o **nível de criticidade e complexidade do código**.  
+> Se uma classe possui responsabilidade simples (ex.: apenas um getter ou formatação de resposta) e, mesmo assim, sua cobertura estiver apenas razoável ou baixa, isso acende um alerta.
 
 ---
 <br>
