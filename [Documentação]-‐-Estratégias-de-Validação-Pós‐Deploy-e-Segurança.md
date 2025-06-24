@@ -33,6 +33,8 @@ kubectl rollout status deployment/pageflow-front-deployment
 - O uso de ambientes permite aplicar regras específicas, além de isolar variáveis e secrets sensíveis.
 
 <br>
+<br>
+
 ## 2. Segurança Implementada
 
 ### ✔️ Gestão de Secrets e Variáveis Sensíveis
