@@ -9,7 +9,7 @@ Este documento descreve a organização, funcionamento, padrões e testes do bac
 O backend está localizado na pasta `PageFlow-api` e segue uma arquitetura baseada em camadas, altamente coesa e com responsabilidade bem definida.
 
 ### 🔍 Estrutura de Diretórios
-![image](https://github.com/user-attachments/assets/a0874bb9-ab69-4ad2-9f50-c3c76d590d7e)
+![image](https://github.com/user-attachments/assets/e9e14747-600f-458f-b332-16cbc1001889)
 
 ---
 <br>
@@ -123,11 +123,15 @@ Segue alguns exemplos visuais de trechos dos códigos presentes na pasta `main`:
 
 | Pasta/Arquivo      | Descrição                                                                 |
 |--------------------|---------------------------------------------------------------------------|
-| **controller**     | Contém os testes dos endpoints REST, simulando chamadas HTTP (GET, POST, PUT, DELETE). Valida o status HTTP, o corpo da resposta, se as autenticações estão funcionando corretamente e se as validações estão sendo respeitadas.    |
-| **dto**            | Testa se os objetos de transferência de dados (DTOs) estão corretamente estruturados. Verifica se os getters, setters, construtores e, principalmente, as validações com @NotBlank, @NotNull, @Size estão funcionando.    |
-| **entities**       | Valida o comportamento das entidades JPA. Testa se os mapeamentos de relacionamentos estão corretos (@ManyToOne, @OneToMany), se os constraints como @NotNull ou @Unique estão funcionando e se as entidades podem ser persistidas e recuperadas corretamente no banco.                    |
-| **repository**     | Testes das operações de CRUD diretamente nos repositórios.               |
-| **TestSecurityConfig.java** | Classe de configuração especial para testes. Cria um contexto de segurança mockado ou simplificado, permitindo que testes rodem sem exigir autenticação real ou conexão com o mecanismo completo de segurança da aplicação.   |
+| **controller**     | Contém os testes dos endpoints REST, validando o comportamento correto das respostas HTTP, autenticação, erros e estrutura dos dados retornados.    |
+| **dto**            | Verifica se os DTOs estão corretamente configurados, incluindo validações (@NotBlank, @Email, etc.), e se são capazes de gerar erros quando dados inválidos são fornecidos.    |
+| **entities**       | Testa o mapeamento das entidades JPA, valida constraints (@NotNull, @Size, etc.) e garante a persistência correta no banco de dados em memória (H2).                    |
+| **repository**     | Valida as operações básicas de CRUD diretamente no repositório, como salvar, buscar e deletar, além de métodos personalizados, como findByEmail.               |
+| **security**     | Valida a configuração de segurança da aplicação durante os testes, utilizando uma configuração mockada (TestSecurityConfig.java), para não depender da autenticação real com JWT.               |
+| **service**     | Contém testes unitários dos serviços (camada de negócio). Valida se as regras implementadas nos serviços funcionam corretamente e se as exceções esperadas são lançadas em cenários inválidos.               |
+| **selenium**     | Contém testes automatizados de interface utilizando Selenium. Simula interações reais no navegador, como acessar a aplicação frontend, preencher formulários, realizar login e validar fluxos completos de ponta a ponta (end-to-end).               |
+| **DataLoaderTests.java**     | Testa a classe DataLoader.java, garantindo que o carregamento inicial dos dados no banco (H2) acontece corretamente quando a aplicação inicia. Verifica se categorias, usuários, posts e outros dados foram devidamente criados.               |
+| **TestSecurityConfig.java** | Cria uma configuração especial de segurança para testes. Desativa autenticação real (JWT) e filtros, permitindo testar endpoints e regras de negócio sem depender da infraestrutura de segurança completa.   |
 
 Segue alguns exemplos visuais de trechos dos códigos presentes na pasta `test`:
 
@@ -200,8 +204,7 @@ A API utiliza JWT (JSON Web Token) como mecanismo de autenticação e autorizaç
 
 ## 6. Sobre os Testes
 
-A estrutura de testes do PageFlow garante que cada camada do backend (controller, DTO, entity, repository e segurança) seja validada de forma isolada e precisa.
-O backend não depende apenas de testes manuais: há cobertura para as regras de negócio, persistência, segurança, contratos de dados e funcionamento dos endpoints.
+O projeto PageFlow possui uma suíte robusta de testes que cobre tanto os componentes unitários (métodos, serviços e regras de negócio) quanto os testes de integração (endpoints REST) e testes de interface (Selenium). Isso garante uma cobertura eficiente dos fluxos e da estabilidade do sistema.
 
 ### 📂 Pasta `test/controller`
 
@@ -257,21 +260,57 @@ O backend não depende apenas de testes manuais: há cobertura para as regras de
 
 <br>
 
-### 📂 Pasta `test/TestSecurityConfig.java`
+### 📂 Pasta `test/security`
 
-| Classe de Teste                  | O que os testes validam/verificam                                                                                                                                                                                                                                                           |
-|-----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **TestSecurityConfig.java**       | - Fornece uma configuração de segurança personalizada utilizada exclusivamente durante a execução dos testes.<br> - Desativa autenticação e filtros de segurança, como validação de JWT.<br> - Permite que os testes foquem no comportamento dos controllers, endpoints e regras de negócio, sem interferência da camada de segurança.<br> - Usada como suporte em testes de integração e testes de controllers. |
+| Classe de Teste                  | O que os testes validam/verificam                                                                                                                                                                                                                                                                                    |
+|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **JwtRequestFilterTests**         | - Valida se o filtro de autenticação JWT funciona corretamente.<br> - Testa se requisições com token válido são autenticadas.<br> - Garante que requisições sem token ou com token inválido são corretamente bloqueadas.<br> - Verifica se o usuário é carregado corretamente no contexto de segurança.                      |
+| **JwtUtilTests**                  | - Testa a geração, validação e extração de informações dos tokens JWT.<br> - Verifica se métodos como `extractUsername` e `validateToken` funcionam corretamente.<br> - Garante que tokens expirados ou inválidos são corretamente rejeitados.                                                                       |
+| **WebSecurityConfigTests**        | - Valida a configuração global de segurança da aplicação.<br> - Garante que endpoints públicos estão acessíveis sem autenticação.<br> - Verifica que os endpoints protegidos requerem autenticação.<br> - Testa se filtros e regras definidas no `SecurityConfig` são aplicadas corretamente.                         |
+
+![image](https://github.com/user-attachments/assets/0a552427-584e-44dd-92e4-4293e01a5a26)
 
 <br>
 
-### 📂 Pasta `test/PageFlowApplicationTests.java`
+### 📂 Pasta `test/service`
 
-| Classe de Teste                  | O que os testes validam/verificam                                                                                                                                                                                                                                                          |
-|-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **PageFlowApplicationTests.java** | - Realiza um **Smoke Test**, verificando se o contexto da aplicação Spring Boot é carregado corretamente.<br> - Garante que todas as configurações, dependências, beans e contexto estão funcionando sem erros.<br> - Não testa regras de negócio, dados ou endpoints.<br> - Serve como uma validação inicial da saúde da aplicação, garantindo que ela é capaz de iniciar corretamente. |
+| Classe de Teste                       | O que os testes validam/verificam                                                                                                                                                                                                                                                                                                         |
+|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **AuthUserDetailsServiceTests**        | - Testa a busca de usuários por e-mail durante o processo de autenticação.<br> - Verifica se exceções são lançadas corretamente quando o usuário não existe.<br> - Garante a integração com o Spring Security para carregar detalhes do usuário.                                                                                           |
+| **CategoryServiceTests**               | - Valida as operações de criação, listagem e deleção de categorias.<br> - Garante que não é possível criar categorias duplicadas.<br> - Verifica se regras como nome obrigatório estão sendo aplicadas corretamente.                                                                                                                     |
+| **CommentServiceTests**                | - Testa a criação, busca e deleção de comentários.<br> - Verifica se os comentários estão sendo corretamente associados a um post e a um usuário.<br> - Garante que apenas comentários válidos são persistidos.                                                                                                                            |
+| **EmailServiceTests**                  | - Valida se o envio de e-mails funciona corretamente (mockado).<br> - Verifica se os métodos de envio são chamados com os parâmetros corretos.<br> - Garante que falhas no envio de e-mails são corretamente tratadas.                                                                                                                       |
+| **JwtTokenServiceTests**               | - Testa a geração e validação de tokens JWT.<br> - Verifica se o token contém as informações corretas.<br> - Garante que tokens inválidos ou expirados são detectados corretamente.                                                                                                                                                       |
+| **PostServiceTests**                   | - Testa operações como criar, atualizar, listar e deletar posts.<br> - Verifica a integridade dos relacionamentos (com categorias, usuários e tags).<br> - Garante que validações como título obrigatório estão funcionando.                                                                                                               |
+| **TagServiceTests**                    | - Valida operações de criação, busca e deleção de tags.<br> - Verifica se as tags são corretamente associadas aos posts.<br> - Testa regras como unicidade do nome da tag e nome não nulo.                                                                                                                                                |
+| **UserServiceTests**                   | - Testa as operações de cadastro, listagem, busca e atualização de usuários.<br> - Verifica se regras como unicidade de e-mail são respeitadas.<br> - Garante que senhas estão sendo criptografadas corretamente durante o cadastro ou alteração.                                                                                          |
 
+![image](https://github.com/user-attachments/assets/4a05fcde-9cea-45f9-9e03-49f247c7c2ec)
 
+<br>
+
+### 📂 Pasta `test/selenium`
+
+| Classe de Teste                  | O que os testes validam/verificam                                                                                                                                                                                                                                                                                                |
+|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **LoginIT**                       | - Testa o fluxo completo de login no sistema via navegador.<br> - Verifica se a interface de login carrega corretamente.<br> - Garante que, ao inserir credenciais válidas, o login é realizado com sucesso.<br> - Valida se mensagens de erro aparecem corretamente em caso de falha no login.                                     |
+| **HomeIT**                         | - Verifica se a página inicial do sistema carrega corretamente após o login.<br> - Testa se os elementos principais da página estão visíveis e funcionando.<br> - Garante que navegações a partir da Home estão acessíveis e corretas.<br> - Serve como teste de regressão da interface principal do sistema.                             |
+
+| Suporte Selenium |                                                                                                                                                                       |
+|------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **HomePage.java** e **LoginPage.java** | - Implementam o padrão Page Object Model (POM), encapsulando os elementos e ações da página de Login e Home.<br> - Facilitam a manutenção dos testes de interface e melhoram a legibilidade do código. |
+| **WebDriverFactory.java**              | - Gerencia a configuração e criação do WebDriver.<br> - Permite executar os testes de interface em diferentes navegadores (Chrome, Edge, etc.).                                          |
+
+![image](https://github.com/user-attachments/assets/31a8498c-eb89-4bc2-8e7c-49318de2dcce)
+
+<br>
+
+## 📂 Testes Gerais — Raiz
+
+| Classe de Teste            | O que os testes validam/verificam                                                                                                                                                                                                                                      |
+|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **DataLoaderTests**         | - Testa se o `DataLoader` popula corretamente os dados no banco ao iniciar a aplicação em ambiente de desenvolvimento/teste.<br> - Valida se os dados essenciais (como usuários, categorias e posts de exemplo) são criados sem erros.                                                                   |
+| **TestSecurityConfig.java** | - Configuração especial para testes, que desabilita os filtros de autenticação e segurança durante a execução dos testes.<br> - Permite que testes de controllers, serviços e repositórios sejam executados sem dependência do JWT e dos filtros reais do Spring Security.                               |
 
 <br>
 <br>
